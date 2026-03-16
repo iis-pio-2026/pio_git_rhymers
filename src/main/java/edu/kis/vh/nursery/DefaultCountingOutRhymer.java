@@ -2,9 +2,12 @@ package edu.kis.vh.nursery;
 
 public class DefaultCountingOutRhymer {
 
-    private int[] numbers = new int[12];
+    private static final int STACK_CAPACITY = 12;
+    private static final int EMPTY_STACK = -1;
 
-    public int total = -1;
+    private static int[] numbers = new int[STACK_CAPACITY];
+
+    private int total = EMPTY_STACK;
 
     public void countIn(int in) {
         if (!isFull())
@@ -12,23 +15,22 @@ public class DefaultCountingOutRhymer {
     }
 
     public boolean callCheck() {
-        return total == -1;
+        return total == EMPTY_STACK;
     }
 
     public boolean isFull() {
-        return total == 11;
+        return total == STACK_CAPACITY - 1;
     }
 
     protected int peekaboo() {
         if (callCheck())
-            return -1;
+            return EMPTY_STACK;
         return numbers[total];
     }
 
     public int countOut() {
         if (callCheck())
-            return -1;
+            return EMPTY_STACK;
         return numbers[total--];
     }
-
 }
