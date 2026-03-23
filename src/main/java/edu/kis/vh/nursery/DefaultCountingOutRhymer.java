@@ -10,9 +10,6 @@ public class DefaultCountingOutRhymer {
 
     private int total = EMPTY_STACK_VALUE;
 
-    public int getTotal() {
-        return total;
-    }
 
     public void countIn(int in) {
         if (!isFull())
@@ -27,7 +24,7 @@ public class DefaultCountingOutRhymer {
         return total == FULL_STACK_INDICATOR;
     }
 
-    protected int peekaboo() {
+    protected int peek() {
         if (callCheck())
             return EMPTY_STACK_VALUE;
         return numbers[total];
