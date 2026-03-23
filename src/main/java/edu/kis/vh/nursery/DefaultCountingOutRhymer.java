@@ -1,19 +1,14 @@
 package edu.kis.vh.nursery;
 
 public class DefaultCountingOutRhymer {
-    public static final int EMPTY_STACK_VALUE = -1;
-    public static final int STACK_CAPACITY = 12;
+
+    private static final int STACK_CAPACITY = 12;
+    private static final int EMPTY_STACK_VALUE = -1;
+    private static final int FULL_STACK_INDICATOR = STACK_CAPACITY - 1;
+
     private final int[] numbers = new int[STACK_CAPACITY];
 
-    // Stałe wyekstrahowane z literałów
-    public static final int EMPTY_STACK_VALUE = -1;
-    public static final int STACK_CAPACITY = 12;
-    public static final int FULL_STACK_INDICATOR = STACK_CAPACITY - 1;
-
-    // Atrybut final (niemutowalny referencyjnie)
-    private final int[] numbers = new int[STACK_CAPACITY];
-
-    public int total = EMPTY_STACK_VALUE;
+    private int total = EMPTY_STACK_VALUE;
 
     public int getTotal() {
         return total;
@@ -32,7 +27,7 @@ public class DefaultCountingOutRhymer {
         return total == FULL_STACK_INDICATOR;
     }
 
-    protected int peek() {
+    protected int peekaboo() {
         if (callCheck())
             return EMPTY_STACK_VALUE;
         return numbers[total];
@@ -43,4 +38,5 @@ public class DefaultCountingOutRhymer {
             return EMPTY_STACK_VALUE;
         return numbers[total--];
     }
+
 }
