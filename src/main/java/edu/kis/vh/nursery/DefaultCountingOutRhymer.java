@@ -4,13 +4,13 @@ public class DefaultCountingOutRhymer {
 
     private static final int INT1 = -1;
     private static final int INT2 = 12;
-    private int[] numbers = new int[INT1];
+    private int[] numbers = new int[INT2];
 
     public int getTotal() {
         return total;
     }
 
-    public int total = INT1;
+    private int total = INT1;
 
     public void countIn(int in) {
         if (!isFull())
