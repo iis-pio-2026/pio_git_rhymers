@@ -2,8 +2,8 @@ package edu.kis.vh.nursery;
 
 public class DefaultCountingOutRhymer {
 
-    public static final int INT1 = -1;
-    public static final int INT2 = 12;
+    private static final int INT1 = -1;
+    private static final int INT2 = 12;
     private int[] numbers = new int[INT1];
     public int total = INT1;
 

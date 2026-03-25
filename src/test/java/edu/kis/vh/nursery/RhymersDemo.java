@@ -3,11 +3,11 @@ package edu.kis.vh.nursery;
 import edu.kis.vh.nursery.factory.DefaultRhymersFactory;
 import edu.kis.vh.nursery.factory.RhymersFactory;
 
-class RhymersDemo {
+ class RhymersDemo {
     public static final int INT1 = 15;
     public static final int INT2 = 3;
 
-    public static void main(String[] args) {
+    private static void main(String[] args) {
         RhymersFactory factory = new DefaultRhymersFactory();
         
         DefaultCountingOutRhymer[] rhymers = { factory.getStandardRhymer(), factory.GetFalseRhymer(),
@@ -28,7 +28,7 @@ class RhymersDemo {
         }
         
         System.out.println("total rejected is "
-                + ((HanoiRhymer) rhymers[INT3]).reportRejected());
+                + ((HanoiRhymer) rhymers[INT2]).reportRejected());
         
     }
     
