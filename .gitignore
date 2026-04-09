@@ -12,14 +12,17 @@ release.properties
 *.ipr
 *.iws
 
+# Eclipse (na wszelki wypadek, bo instrukcja wspomina)
 .settings/
 .project
 .classpath
 
+# Logs and temporary files
 *.log
 *.tmp
 *.bak
 
+# OS generated files
 .DS_Store
 .DS_Store?
 ._*
