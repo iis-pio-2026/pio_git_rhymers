@@ -4,14 +4,14 @@ public class defaultCountingOutRhymer {
 
     private int[] NUMBERS = new int[12];
 
-    public int total = -1;
+    private int total = -1;
 
     public void countIn(int in) {
         if (!isFull())
             NUMBERS[++total] = in;
     }
 
-        public boolean callCheck() {
+    public boolean callCheck() {
             return total == -1;
         }
         
@@ -31,4 +31,33 @@ public class defaultCountingOutRhymer {
                         return NUMBERS[total--];
                     }
 
+  private static final int INITIAL_VALUE = -1;
+
+  private final int[] NUMBERS = new int[CAPACITY];
+
+  public int total = INITIAL_VALUE;
+
+  public void countIn(int in) {
+    if (!isFull()) NUMBERS[++total] = in;
+  }
+
+  public boolean callCheck() {
+    return total == INITIAL_VALUE;
+  }
+
+  public boolean isFull() {
+    return total == GUARD;
+  }
+
+  private static final int IF_EMPTY = -1;
+
+  protected int peekaboo() {
+    if (callCheck()) return IF_EMPTY;
+    return NUMBERS[total];
+  }
+
+  public int countOut() {
+    if (callCheck()) return IF_EMPTY;
+    return NUMBERS[total--];
+  }
 }
