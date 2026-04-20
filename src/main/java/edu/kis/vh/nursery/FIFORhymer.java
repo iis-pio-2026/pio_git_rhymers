@@ -1,21 +1,26 @@
 package edu.kis.vh.nursery;
 
-public class FIFORhymer extends defaultCountingOutRhymer {
+public class FIFORhymer extends DefaultCountingOutRhymer {
 
-    public defaultCountingOutRhymer temp = new defaultCountingOutRhymer();
-    
+    private final DefaultCountingOutRhymer temp = new DefaultCountingOutRhymer();
+
+
+    // TODO: needs refactoring - algorytm countOut() ma złożoność O(n^2)
     @Override
     public int countOut() {
-        while (!callCheck())
-            
-        temp.countIn(super.countOut());
-        
+        if (isEmpty())
+            return -1;
+
+        while (!isEmpty()) {
+            temp.countIn(super.countOut());
+        }
+
         int ret = temp.countOut();
-        
-        while (!temp.callCheck())
-            
-        countIn(temp.countOut());
-        
+
+        while (!temp.isEmpty()) {
+            countIn(temp.countOut());
+        }
+
         return ret;
     }
 }
