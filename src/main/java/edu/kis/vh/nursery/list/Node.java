@@ -17,10 +17,6 @@ public class Node {
         this.prev = prev;
     }
 
-    public Node getNext() {
-        return next;
-    }
-
     public void setNext(Node next) {
         this.next = next;
     }
