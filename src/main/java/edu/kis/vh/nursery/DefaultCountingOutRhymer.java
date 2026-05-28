@@ -10,6 +10,10 @@ public class DefaultCountingOutRhymer {
 
     private int total = EMPTY_INDEX;
 
+    public int getTotal() {
+        return total;
+    }
+
     public void countIn(final int in) {
         if (!isFull())
             numbers[++total] = in;
