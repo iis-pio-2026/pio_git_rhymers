@@ -8,7 +8,11 @@ public class DefaultCountingOutRhymer {
 
     private final int[] numbers = new int[CAPACITY];
 
-    public int total = EMPTY_INDEX;
+    private int total = EMPTY_INDEX;
+
+    public int getTotal() {
+        return total;
+    }
 
     public void countIn(final int in) {
         if (!isFull())
